@@ -23,7 +23,7 @@ const FONTS = {
 
 // ---- edit these -----------------------------------------------------------
 const COPY = {
-  initials: 'BB',
+  logo: 'assets/logo.png', // square image, shown in a circle top-left of the header
   name: 'Bummble Bee',
   site: 'github.com/Bummblebeedev',
   // [word] is drawn hollow in red, {word} is filled red.
@@ -181,9 +181,10 @@ function header() {
 </style>
 <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="24" fill="${C.bg}" stroke="${C.border}" stroke-width="2"/>
 <g clip-path="url(#card)"><rect width="${W}" height="${H}" fill="url(#glow)"/></g>
-<circle cx="${PAD + 24}" cy="78" r="24" fill="${C.red}"/>
-${text(COPY.initials, { font: FONTS.bold, size: 17, x: PAD + 24, y: 84, fill: C.bg, tracking: -0.02, align: 'center' })}
-${text(COPY.name, { font: FONTS.semibold, size: 24, x: PAD + 64, y: 86.5, fill: C.text, tracking: -0.03 })}
+<clipPath id="logo"><circle cx="${PAD + 28}" cy="78" r="28"/></clipPath>
+<image href="data:image/png;base64,${fs.readFileSync(path.join(root, COPY.logo)).toString('base64')}" x="${PAD + 28 - 50}" y="24" width="100" height="100" clip-path="url(#logo)"/>
+<circle cx="${PAD + 28}" cy="78" r="28.5" fill="none" stroke="${C.red}" stroke-width="1.5"/>
+${text(COPY.name, { font: FONTS.semibold, size: 24, x: PAD + 72, y: 86.5, fill: C.text, tracking: -0.03 })}
 <circle class="pulse" cx="${n(W - PAD - width(COPY.site, FONTS.mono, 18) - 18)}" cy="78.5" r="5" fill="${C.red}"/>
 ${text(COPY.site, { font: FONTS.mono, size: 18, x: W - PAD, y: 84.5, fill: C.soft, align: 'right' })}
 ${COPY.headline.map((l, i) => line(l, { size, x: PAD - 5, y: n(first + i * lead), tracking: TRACK })).join('\n')}
