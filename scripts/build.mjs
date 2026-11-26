@@ -136,9 +136,9 @@ function line(str, { size, x, y, tracking }) {
 }
 
 // Where the white mark sits inside logo.png (centre of its bounding box, as a fraction
-// of the image), so it can be centred in the badge. lift nudges it up: a downward
-// triangle looks low when its box is exactly centred.
-const LOGO = { size: 84, markX: 96 / 192, markY: 106.5 / 192, lift: 1.5 }
+// of the image), so it can be centred in the badge. lift moves it up (negative = down):
+// a downward triangle is heavy at the top, so it sits a little low to look centred.
+const LOGO = { size: 94, markX: 96 / 192, markY: 106.5 / 192, lift: -4 }
 
 function header() {
   const H = 580
