@@ -135,6 +135,11 @@ function line(str, { size, x, y, tracking }) {
   return out
 }
 
+// Where the white mark sits inside logo.png (centre of its bounding box, as a fraction
+// of the image), so it can be centred in the badge. lift nudges it up: a downward
+// triangle looks low when its box is exactly centred.
+const LOGO = { size: 84, markX: 96 / 192, markY: 106.5 / 192, lift: 1.5 }
+
 function header() {
   const H = 580
   const BAND = 62 // ticker strip along the bottom edge
@@ -182,7 +187,7 @@ function header() {
 <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="24" fill="${C.bg}" stroke="${C.border}" stroke-width="2"/>
 <g clip-path="url(#card)"><rect width="${W}" height="${H}" fill="url(#glow)"/></g>
 <clipPath id="logo"><circle cx="${PAD + 28}" cy="78" r="28"/></clipPath>
-<image href="data:image/png;base64,${fs.readFileSync(path.join(root, COPY.logo)).toString('base64')}" x="${PAD + 28 - 50}" y="24" width="100" height="100" clip-path="url(#logo)"/>
+<image href="data:image/png;base64,${fs.readFileSync(path.join(root, COPY.logo)).toString('base64')}" x="${n(PAD + 28 - LOGO.size * LOGO.markX)}" y="${n(78 - LOGO.size * LOGO.markY - LOGO.lift)}" width="${LOGO.size}" height="${LOGO.size}" clip-path="url(#logo)"/>
 <circle cx="${PAD + 28}" cy="78" r="28.5" fill="none" stroke="${C.red}" stroke-width="1.5"/>
 ${text(COPY.name, { font: FONTS.semibold, size: 24, x: PAD + 72, y: 86.5, fill: C.text, tracking: -0.03 })}
 <circle class="pulse" cx="${n(W - PAD - width(COPY.site, FONTS.mono, 18) - 18)}" cy="78.5" r="5" fill="${C.red}"/>
